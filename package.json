@@ -1,0 +1,326 @@
+{
+  "name": "zovo-iptables-viewer",
+  "displayName": "iptables & nftables Viewer",
+  "description": "Inspect iptables, rules.v4, rules.v6 and nftables.conf firewall files in VS Code: tables, chains, port/CIDR filters, shadowed rules and static security checks, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1E293B",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/iptables-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/iptables-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/iptables-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "iptables",
+    "nftables",
+    "firewall",
+    "netfilter",
+    "rules.v4",
+    "linux",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-iptables.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-iptables.viewer",
+        "displayName": "iptables & nftables Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.rules"
+          },
+          {
+            "filenamePattern": "rules.v4"
+          },
+          {
+            "filenamePattern": "rules.v6"
+          },
+          {
+            "filenamePattern": "*.iptables"
+          },
+          {
+            "filenamePattern": "*.nft"
+          },
+          {
+            "filenamePattern": "nftables.conf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoIptables.openWith",
+        "title": "Open in iptables & nftables Viewer",
+        "category": "iptables & nftables Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoIptables.openSample",
+        "title": "Open the Sample Firewall Rules",
+        "category": "iptables & nftables Viewer"
+      },
+      {
+        "command": "zovoIptables.openWalkthrough",
+        "title": "Get Started",
+        "category": "iptables & nftables Viewer"
+      },
+      {
+        "command": "zovoIptables.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "iptables & nftables Viewer"
+      },
+      {
+        "command": "zovoIptables.supportDeveloper",
+        "title": "Support the developer",
+        "category": "iptables & nftables Viewer"
+      },
+      {
+        "command": "zovoIptables.auditFirewall",
+        "title": "Audit firewall policy and exposure (Pro, 1 free try)",
+        "category": "iptables & nftables Viewer"
+      },
+      {
+        "command": "zovoIptables.diffRules",
+        "title": "Compare two firewall rule files (Pro, 1 free try)",
+        "category": "iptables & nftables Viewer"
+      },
+      {
+        "command": "zovoIptables.exportPolicyCsv",
+        "title": "Export policy CSV and inventory (Pro, 1 free try)",
+        "category": "iptables & nftables Viewer"
+      },
+      {
+        "command": "zovoIptables.zovoPro.auditFirewall",
+        "title": "Zovo Pro: Audit firewall policy and exposure"
+      },
+      {
+        "command": "zovoIptables.zovoPro.diffRules",
+        "title": "Zovo Pro: Compare two firewall rule files"
+      },
+      {
+        "command": "zovoIptables.zovoPro.exportPolicyCsv",
+        "title": "Zovo Pro: Export policy CSV and inventory"
+      },
+      {
+        "command": "zovoIptables.zovoTitle.auditFirewall",
+        "title": "Zovo Pro: Audit firewall policy and exposure"
+      },
+      {
+        "command": "zovoIptables.zovoTitle.diffRules",
+        "title": "Zovo Pro: Compare two firewall rule files"
+      },
+      {
+        "command": "zovoIptables.zovoTitle.exportPolicyCsv",
+        "title": "Zovo Pro: Export policy CSV and inventory"
+      },
+      {
+        "command": "zovoIptables.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIptables.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIptables.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIptables.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIptables.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIptables.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIptables.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoIptables.zovoTitle.auditFirewall",
+          "when": "activeCustomEditorId == 'zovo-iptables.viewer' && config.zovoIptables.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoIptables.zovoTitle.diffRules",
+          "when": "activeCustomEditorId == 'zovo-iptables.viewer' && config.zovoIptables.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoIptables.zovoTitle.exportPolicyCsv",
+          "when": "activeCustomEditorId == 'zovo-iptables.viewer' && config.zovoIptables.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoIptables.openWith",
+          "when": "resourceFilename =~ /^(.*\\.rules|rules\\.v4|rules\\.v6|.*\\.iptables|.*\\.nft|nftables\\.conf)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoIptables.zovoPro.auditFirewall",
+          "when": "resourceFilename =~ /^(.*\\.rules|rules\\.v4|rules\\.v6|.*\\.iptables|.*\\.nft|nftables\\.conf)$/i && !explorerResourceIsFolder && config.zovoIptables.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoIptables.zovoPro.diffRules",
+          "when": "resourceFilename =~ /^(.*\\.rules|rules\\.v4|rules\\.v6|.*\\.iptables|.*\\.nft|nftables\\.conf)$/i && !explorerResourceIsFolder && config.zovoIptables.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoIptables.zovoPro.exportPolicyCsv",
+          "when": "resourceFilename =~ /^(.*\\.rules|rules\\.v4|rules\\.v6|.*\\.iptables|.*\\.nft|nftables\\.conf)$/i && !explorerResourceIsFolder && config.zovoIptables.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoIptables.auditFirewall",
+          "when": "config.zovoIptables.showProTools"
+        },
+        {
+          "command": "zovoIptables.diffRules",
+          "when": "config.zovoIptables.showProTools"
+        },
+        {
+          "command": "zovoIptables.exportPolicyCsv",
+          "when": "config.zovoIptables.showProTools"
+        },
+        {
+          "command": "zovoIptables.zovoPro.auditFirewall",
+          "when": "false"
+        },
+        {
+          "command": "zovoIptables.zovoPro.diffRules",
+          "when": "false"
+        },
+        {
+          "command": "zovoIptables.zovoPro.exportPolicyCsv",
+          "when": "false"
+        },
+        {
+          "command": "zovoIptables.zovoTitle.auditFirewall",
+          "when": "false"
+        },
+        {
+          "command": "zovoIptables.zovoTitle.diffRules",
+          "when": "false"
+        },
+        {
+          "command": "zovoIptables.zovoTitle.exportPolicyCsv",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "iptables & nftables Viewer",
+      "properties": {
+        "zovoIptables.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in iptables & nftables Viewer."
+        },
+        "zovoIptables.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Firewall rules shown on one page."
+        },
+        "zovoIptables.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (firewall policy audit, rule diff and policy CSV export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoIptables.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 firewall rule files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoIptables.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.iptview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoIptables.start",
+        "title": "Get started with iptables & nftables Viewer",
+        "description": "Inspect iptables, rules.v4, rules.v6 and nftables.conf firewall files in VS Code: tables, chains, port/CIDR filters, shadowed rules and static security checks, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a firewall rules file",
+            "description": "Click any *.rules, rules.v4, rules.v6, *.iptables, *.nft or nftables.conf file in the Explorer, or run Open in iptables & nftables Viewer.\n[Open the sample firewall rules](command:zovoIptables.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An iptables rules file open in the viewer showing tables, chains, port and CIDR filters, shadowed rules and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoIptables.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

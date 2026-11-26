@@ -1,0 +1,18 @@
+# Sample iptables-save ruleset with common audit findings
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+-A INPUT -i lo -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 22 -m comment --comment "Open SSH" -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 443 -m comment --comment "HTTPS" -j ACCEPT
+-A INPUT -s 10.10.0.0/16 -p tcp -m tcp --dport 22 -m comment --comment "Shadowed corporate SSH" -j DROP
+-A INPUT -p tcp -m tcp --dport 5432 -m comment --comment "Open PostgreSQL" -j ACCEPT
+-A INPUT -j DROP
+-A INPUT -p tcp -m tcp --dport 8080 -m comment --comment "Unreachable after catch-all DROP" -j ACCEPT
+COMMIT
+*nat
+:PREROUTING ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+-A POSTROUTING -s 10.244.0.0/16 -o eth0 -j MASQUERADE
+COMMIT
